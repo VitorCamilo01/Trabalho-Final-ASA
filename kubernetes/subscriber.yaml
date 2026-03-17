@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: subscriber-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: subscriber
+  template:
+    metadata:
+      labels:
+        app: subscriber
+    spec:
+      containers:
+      - name: subscriber-worker
+        image: sistema-estacionamento:v1
+        imagePullPolicy: IfNotPresent
+        command: ["python", "-c", "from mensageria.subscriber import start_consumer; start_consumer()"]
+        env:
+        - name: DATABASE_URL
+          value: "postgresql://postgres:banco123@10.43.64.138:5432/universidade"
